@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espéculo(ar)</title>
+<meta name="description" content="Espéculo(ar). Lo indecible de los objetos ginecológicos y las tecnologías de género. Bardo Projektraum, Berlín, 14 al 18 de diciembre de 2026.">
+<style>
+/* VOICE: sobria, clínica, sin adornos; el texto del catálogo tal cual.
+   IDEA: la sala de exposición - la galaxia de relatos proyectada en la pared.
+   PICTURE: nebulosa WebGL viva, con íconos de objetos que se encienden y apagan e imágenes de la máquina.
+   COLOUR and TYPE: negro profundo, colores de las 13 categorías del clasificador; Archivo extendida + IBM Plex Mono.
+   LAYOUT: título vertical fijo como lomo del catálogo, columna de texto a la izquierda, nebulosa visible a la derecha. */
+@font-face{font-family:"Archivo";src:url(fuentes/archivo-latin-wdth-normal.woff2) format("woff2-variations");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(fuentes/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:dark;--bg:#060608;--ink:#ecebe8;--dim:#a9a8a4;--panel:rgba(7,7,9,.74);--line:rgba(236,235,232,.16);--lomo:calc(94vh * 138 / 818 + 28px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Archivo",system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
+a{color:inherit}
+#neb{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;background:radial-gradient(60% 60% at 68% 50%,#3a1c2a,#060608 70%)}
+.grano{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#capa{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.ico{position:absolute;display:flex;flex-direction:column;gap:6px;align-items:flex-start;opacity:0}
+.ico canvas{display:block;filter:drop-shadow(0 0 6px var(--c))}
+.ico span{font:12px/1 "Plex Mono",ui-monospace,monospace;color:var(--c);opacity:.85}
+.ico.on{animation:enciende .7s steps(6) forwards}
+.ico.off{animation:apaga .6s steps(5) forwards}
+@keyframes enciende{0%{opacity:0}30%{opacity:.8}45%{opacity:.15}70%{opacity:.9}85%{opacity:.4}100%{opacity:.88}}
+@keyframes apaga{0%{opacity:.88}40%{opacity:.25}60%{opacity:.7}100%{opacity:0}}
+.flota{position:absolute;width:clamp(120px,17vw,270px);aspect-ratio:1;opacity:0;transition:opacity 2.6s ease,transform 9s linear}
+.flota img{width:100%;height:100%;object-fit:cover;display:block}
+.flota.on{opacity:.95}
+.lomo{position:fixed;left:0;top:0;bottom:0;width:var(--lomo);z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.lomo img{height:94vh;width:auto;display:block;filter:drop-shadow(0 0 24px rgba(0,0,0,.35))}
+main{position:relative;z-index:4;padding-left:calc(var(--lomo) + 3vw);padding-right:max(4vw,16px)}
+.barra{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;gap:4px;padding:16px 0}
+.barra button{font:13px/1 "Plex Mono",ui-monospace,monospace;color:var(--dim);background:rgba(7,7,9,.55);border:1px solid var(--line);padding:0 12px;min-height:44px;min-width:44px;cursor:pointer;backdrop-filter:blur(8px)}
+.barra button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.barra button:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.portada{min-height:calc(100vh - 76px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:7vh;max-width:760px}
+.titulo-h{display:none;margin:0 0 20px}
+.titulo-h img{display:block;width:100%;height:auto}
+.sub{font-size:clamp(30px,3.6vw,50px);line-height:1.08;font-weight:400;font-stretch:100%;margin:0 0 28px;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.datos{display:grid;gap:4px;margin:0 0 26px;font-size:17px;text-shadow:0 1px 14px rgba(0,0,0,.8)}
+.datos b{font-weight:500}
+.local{color:var(--dim)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font:500 16px/1 "Archivo",sans-serif;font-stretch:100%;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:rgba(7,7,9,.5);backdrop-filter:blur(6px)}
+.btn.fuerte{background:var(--ink);color:#08080a}
+.btn:hover{background:#fff;color:#08080a}
+.btn.cerrado,.btn.cerrado:hover{background:rgba(7,7,9,.5);color:var(--ink);border-style:dashed;cursor:default;opacity:.75}
+.abre{margin:14px 0 0;max-width:52ch}
+.panel{background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:clamp(24px,3.4vw,52px);margin:0 0 14vh;max-width:720px;border:1px solid var(--line)}
+.panel p{margin:0 0 1em;max-width:66ch}
+.panel p:last-child{margin-bottom:0}
+.lead{font-size:clamp(21px,2vw,26px);line-height:1.35;font-stretch:100%}
+h2{font-size:clamp(30px,3.4vw,46px);line-height:1.06;font-weight:400;font-stretch:100%;margin:0 0 .7em;text-wrap:balance}
+.dicho{font-size:clamp(28px,3.2vw,44px);line-height:1.12;font-weight:400;font-stretch:100%;max-width:900px;margin:0 0 14vh;text-wrap:balance;text-shadow:0 2px 28px rgba(0,0,0,.75)}
+.galeria{margin:0 0 14vh}
+.riel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.riel figure{flex:0 0 clamp(220px,30vw,380px);margin:0;scroll-snap-align:start}
+.riel img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#111}
+.pie{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:12px}
+.pie p{margin:0;font-size:13px;color:var(--dim);max-width:60ch;font-style:italic}
+.flechas{display:flex;gap:6px;flex:none}
+.flechas button{min-width:44px;min-height:44px;background:rgba(7,7,9,.6);border:1px solid var(--line);color:var(--ink);font-size:18px;cursor:pointer}
+.horas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;margin:20px 0 26px;font-size:15px}
+.horas div{padding:6px 0;border-bottom:1px solid var(--line)}
+.horas div:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.preguntas{list-style:none;padding:0;margin:18px 0 28px;display:grid;gap:12px}
+.preguntas li{font-size:clamp(19px,1.7vw,22px);line-height:1.3;font-stretch:100%;padding-left:18px;border-left:1px solid var(--line)}
+.nota{font-size:14px;color:var(--dim)}
+footer{position:relative;z-index:4;padding:48px max(4vw,16px) 40px calc(var(--lomo) + 3vw);background:rgba(6,6,8,.9);border-top:1px solid var(--line);font-size:14px;color:var(--dim);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+[hidden]{display:none!important}
+@media (max-width:700px){
+  .lomo{display:none}
+  main,footer{padding-left:16px;padding-right:16px}
+  .titulo-h{display:block}
+  .portada{min-height:calc(100svh - 76px)}
+  .panel{margin-bottom:9vh}
+  .dicho,.galeria{margin-bottom:9vh}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flota{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="neb" aria-hidden="true"></canvas>
+<div class="grano" aria-hidden="true"></div>
+<div id="capa" aria-hidden="true"></div>
+<div class="lomo" aria-hidden="true"><img src="titulo-v.svg" alt=""></div>
+
+<main>
+  <nav class="barra" aria-label="Idioma / Language / Sprache">
+    <button type="button" data-lang="es" aria-pressed="true">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="de" aria-pressed="false">DE</button>
+  </nav>
+
+  <section class="portada" id="inicio">
+    <h1 class="titulo-h"><img src="titulo-h.svg" alt="Espéculo(ar)" width="818" height="138"></h1>
+    <p class="sub" data-t="sub"></p>
+    <div class="datos">
+      <span data-t="lugar"></span>
+      <span><b data-t="activa"></b></span>
+      <span class="local" id="local"></span>
+    </div>
+    <div class="btns">
+      <a class="btn fuerte" data-href="form" data-t="comparte"></a>
+      <a class="btn" href="#activacion" data-t="ir_activa"></a>
+    </div>
+    <p class="nota abre" data-t="abre"></p>
+  </section>
+
+  <section class="panel" id="kurz" hidden>
+    <p class="lead" data-t="kurz1"></p>
+    <p data-t="kurz2"></p>
+    <p class="nota" data-t="kurz_nota"></p>
+  </section>
+
+  <section class="panel">
+    <p class="lead" data-t="c_intro"></p>
+  </section>
+
+  <h2 class="dicho" data-t="c_objetos_t"></h2>
+
+  <section class="panel">
+    <p data-t="c_median"></p>
+    <p data-t="c_lista"></p>
+    <p data-t="c_tecno"></p>
+  </section>
+
+  <p class="dicho" data-t="c_visibilidad"></p>
+
+  <section class="galeria" aria-label="Galería">
+    <div class="riel" id="riel" tabindex="0"></div>
+    <div class="pie">
+      <p data-t="pie_img"></p>
+      <div class="flechas">
+        <button type="button" id="ant" aria-label="Anterior">←</button>
+        <button type="button" id="sig" aria-label="Siguiente">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <p data-t="c_galaxia"></p>
+    <p data-t="c_tension"></p>
+  </section>
+
+  <section class="panel" id="activacion">
+    <h2 data-t="expo_t"></h2>
+    <p data-t="expo1"></p>
+    <p data-t="expo2"></p>
+    <p><b data-t="expo3"></b></p>
+    <p data-t="activa_largo"></p>
+    <p class="local" id="local2"></p>
+    <div class="horas" id="horas"></div>
+    <p class="nota" data-t="virtual"></p>
+    <div class="btns"><a class="btn fuerte" data-href="form" data-t="comparte"></a></div>
+    <p class="nota abre" data-t="abre"></p>
+  </section>
+
+  <section class="panel">
+    <p data-t="bio1"></p>
+    <p data-t="bio2"></p>
+    <p data-t="bio3"></p>
+    <ul class="preguntas" id="preguntas"></ul>
+    <div class="btns"><a class="btn fuerte" data-href="form" data-t="comparte"></a></div>
+  </section>
+</main>
+
+<footer>
+  <div><b>Espéculo(ar)</b>Carolina Egaña<br>especuloar.com</div>
+  <div><b data-t="f_lugar"></b>Bardo Projektraum<br>Karne Kunst gUG<br>Jessnerstraße 33, 10247 Berlin</div>
+  <div><b data-t="f_fin"></b><span data-t="f_fondart"></span><br>Ministerio de las Culturas, las Artes y el Patrimonio, Gobierno de Chile</div>
+</footer>
+
+<script>
+{
+/* ---------- configuración ---------- */
+const FORM_URL = 'https://tally.so/r/EkD4z2';           // CONFIRMAR: formulario vigente
+const ACTIVACION = Date.UTC(2026, 11, 14, 17, 0);         // 14-12-2026 18:00 Berlín (UTC+1)
+const APERTURA = Date.UTC(2026, 11, 12, 23, 0);           // 13-12-2026 00:00 Berlín: se activa el botón del formulario
+const PALETA = ['#FF2424','#A01F35','#C9A24A','#2EC4D8','#E8935A','#6BBF8A','#EDE6D8','#B814E8','#E8457A','#4F7CC0','#F5DD2C','#7C8A99','#8B7CF6'];
+const PESOS  = [3,1.4,1.2,3,2.2,1.4,.8,1.4,1.4,2,1.4,1,.8];
+const IMGS = ['01_camilla_cruz','02_figura','03_hielo','04_pastilla','05_consulta','06_carne','07_manos','08_mujeres'];
+const ICONOS = [
+ ['especulo','espéculo','speculum','Spekulum'],['camilla','camilla','examination table','Liege'],['estribos','estribos','stirrups','Beinhalter'],
+ ['jeringa','jeringa','syringe','Spritze'],['tijera','tijera','scissors','Schere'],['bata','bata','gown','Kittel'],
+ ['silla','silla','chair','Stuhl'],['biombo','biombo','screen','Paravent'],['forceps','fórceps','forceps','Zange'],
+ ['utero','útero','uterus','Gebärmutter'],['pastillas','pastillas','pills','Pillen'],['pinza','pinza','clamp','Klemme'],
+ ['guante','guante','glove','Handschuh'],['diu','DIU','IUD','Spirale'],['lampara','lámpara','lamp','Lampe'],
+ ['transductor','transductor','transducer','Schallkopf'],['cepillo','cepillo','cytobrush','Bürstchen']];
+
+/* ---------- textos (catálogo) ---------- */
+const T = {
+es:{
+ sub:'Lo indecible de los objetos ginecológicos y las tecnologías de género',
+ lugar:'Bardo Projektraum, Berlín - 14 al 18 de diciembre de 2026',
+ activa:'Activación de la obra: lunes 14 de diciembre, 18:00 (hora de Berlín)',
+ local:'En tu zona horaria: ',
+ comparte:'Comparte tu relato', ir_activa:'Activación en vivo',
+ comparte_desde:'Comparte tu relato - desde el 13 de diciembre',
+ abre:'Podrás compartir tu relato a partir del 13 de diciembre. Lo anunciaremos en este sitio.',
+ c_intro:'¿Qué es aquello que no se dice, que no encuentra espacio o que sencillamente no se escucha? En esta investigación me enfoco en experiencias vinculadas a la examinación ginecológica y a las tecnologías de género, allí donde el lenguaje clínico y los marcos institucionales no alcanzan a contener la complejidad de lo vivido.',
+ c_objetos_t:'Estas preguntas tienen objetos.',
+ c_median:'Los objetos que median los cuerpos de las mujeres rara vez son interrogados. Se presentan como instrumentos neutrales, como transmisores pasivos de una realidad que ya existe. Pero su materialidad se vive de maneras distintas, y esos relatos contienen una verdad que muchas veces permanece invisible.',
+ c_lista:'Un espéculo. Un procedimiento de fertilización in vitro. Una camilla fría. Una pastilla tomada cada mañana. Un dispositivo que vive dentro del cuerpo sin que podamos verlo. Todos estos objetos cargan una historia, una política y una forma de mirar. Son más que herramientas: son intermediarios entre nuestros cuerpos y el conocimiento que otros producen sobre ellos, atravesados por una historia médica, colonial y patriarcal que ha hecho del cuerpo femenino un campo de inspección, diagnóstico y control.',
+ c_tecno:'A esto llamamos tecnologías de género: objetos, dispositivos y procedimientos que no solo intervienen el cuerpo femenino, sino que participan activamente en la construcción de lo que significa tenerlo. El espéculo, el DIU, la histeroscopía, la ecografía transvaginal, la biopsia de cérvix, la histerosalpingografía, la histerectomía, los tratamientos hormonales, la epidural, el PAP. Tecnologías que se asumen neutras y que, sin embargo, llevan inscritas una lógica, una mirada y una historia.',
+ c_visibilidad:'Este proyecto busca dar visibilidad a esas experiencias. A aquellas que se invisibilizan, sencillamente, porque no parecen importar. Tu relato sí importa.',
+ pie_img:'Imágenes obtenidas de la galería de Espéculo(ar), generadas automáticamente por Stable Diffusion v1.5 a partir de los relatos recibidos, sin retoque posterior.',
+ c_galaxia:'Con esos relatos construí una galaxia de voces, un sistema que las reúne, las hace interactuar y permite que cada una conserve su singularidad dentro de un conjunto mayor. En paralelo, cada relato entra crudo, sin instrucciones añadidas, a una red neuronal entrenada con millones de pares de imagen y texto recogidos de internet. Las palabras con que alguien describió la examinación, sus temperaturas y sus comparaciones, traen desde ese archivo las formas que la cultura les dio. Si esas formas estaban ahí, acumuladas y disponibles, ¿por qué no alcanzan a los instrumentos, a los objetos, a la materia física? ¿Por qué los objetos son prácticamente los mismos?',
+ c_tension:'En esa tensión se sitúa Espéculo(ar), como una investigación sobre aquello que no logra decirse y sobre los sistemas que escuchan, traducen, clasifican o silencian la experiencia. Lo indecible aparece aquí como el efecto de una estructura que no sabe, no quiere o no puede recibir las palabras.',
+ expo_t:'Sobre la exposición',
+ expo1:'La exposición se construye entre todas y en tiempo real. Cada relato que llega aparece en la sala como una mancha de color, viaja hacia la galaxia y se integra a ella junto a voces de otras partes del mundo, que se atraen, se agrupan y se separan. Después queda disponible para quien quiera leerlo con las palabras exactas de quien lo escribió.',
+ expo2:'El mismo relato entra a la red neuronal y vuelve convertido en una imagen que nadie elige ni retoca. La imagen es literal, casi obvia, y muestra lo que la sociedad ha construido en torno a esas palabras. Si es tan evidente, ¿por qué no traspasa a lo social?',
+ expo3:'Espéculo(ar) se presentará en Bardo Projektraum, Berlín, del 14 al 18 de diciembre de 2026.',
+ activa_largo:'Activación de la obra en tiempo real: lunes 14 de diciembre de 2026, 18:00, hora de Berlín.',
+ virtual:'También se podrá participar en la activación de forma virtual. Avisaremos en este sitio cuando la galaxia en vivo esté publicada.',
+ horas:[['Alemania (Berlín)','18:00'],['Francia','18:00'],['España peninsular','18:00'],['Canarias, Reino Unido','17:00'],['Chile continental','14:00'],['Argentina, Uruguay','14:00'],['Brasil (São Paulo, Brasilia)','14:00'],['Colombia, Perú, Ecuador','12:00'],['Nueva York','12:00'],['Ciudad de México','11:00']],
+ bio1:'Mi relación con estos objetos comenzó en la infancia. Mi madre es matrona, y crecí rodeada de instrumentos ginecológicos que, en ese entonces, aparecían ante mí desprovistos de amenaza. Los usaba como juguetes, como formas extrañas y materiales disponibles, sin conocer todavía la historia inscrita en ellos. Sin embargo, cuando esos mismos objetos comenzaron a aplicarse sobre mi propio cuerpo, lo que antes había sido cercanía y naturalización se transformó en extrañeza, incomodidad y pregunta.',
+ bio2:'¿Por qué los índices de cáncer ginecológico se explican por la inasistencia de la paciente y no por lo que ocurre dentro de la consulta? ¿Por qué tantas mujeres rehúyen la examinación ginecológica?',
+ bio3:'A partir de esas preguntas desplacé la investigación hacia los dispositivos, procedimientos e instrumentos que median la relación entre los cuerpos de las mujeres y el conocimiento médico. Con el siguiente texto abrí la encuesta a la participación de otras voces:',
+ preguntas:['¿Por qué nos duelen tanto los exámenes ginecológicos y nadie lo cuestiona?','¿Por qué los instrumentos con que se interviene el cuerpo femenino no han cambiado desde el siglo XIX?','¿Por qué los procedimientos ginecológicos están diseñados para quien los realiza y no para quien los recibe?','¿Por qué el conocimiento sobre nuestros cuerpos ha sido producido, casi sin excepción, por quienes no los habitan?','¿Por qué nuestras hormonas cuentan para desacreditarnos pero no para protegernos?','¿Por qué la forma de conocer nuestro cuerpo nunca ha sido nuestra?'],
+ f_lugar:'Residencia y exposición', f_fin:'Financiamiento',
+ f_fondart:'Proyecto financiado por el Fondo Nacional de Desarrollo Cultural y las Artes (Fondart)'
+},
+en:{
+ sub:'The unspeakable in gynecological objects and gender technologies',
+ lugar:'Bardo Projektraum, Berlin - December 14–18, 2026',
+ activa:'Activation of the work: Monday, December 14, 6 pm (Berlin time)',
+ local:'In your time zone: ',
+ comparte:'Share your story', ir_activa:'Live activation',
+ comparte_desde:'Share your story - from December 13',
+ abre:'You can share your story from December 13. We will announce it on this site.',
+ c_intro:'What is it that goes unsaid, that finds no space, or that simply goes unheard? In this research I focus on experiences linked to gynecological examination and to gender technologies, where clinical language and institutional frameworks fall short of holding the complexity of what is lived.',
+ c_objetos_t:'These questions have objects.',
+ c_median:'The objects that mediate women’s bodies are rarely questioned. They are presented as neutral instruments, as passive transmitters of a reality that already exists. But their materiality is lived in different ways, and those stories hold a truth that often remains invisible.',
+ c_lista:'A speculum. An in vitro fertilization procedure. A cold examination table. A pill taken every morning. A device that lives inside the body without our being able to see it. All of these objects carry a history, a politics and a way of seeing. They are more than tools: they are intermediaries between our bodies and the knowledge others produce about them, shaped by a medical, colonial and patriarchal history that has turned the female body into a field of inspection, diagnosis and control.',
+ c_tecno:'This is what we call gender technologies: objects, devices and procedures that not only intervene in the female body but actively take part in the construction of what it means to have one. The speculum, the IUD, hysteroscopy, transvaginal ultrasound, cervical biopsy, hysterosalpingography, hysterectomy, hormonal treatments, the epidural, the Pap smear. Technologies assumed to be neutral and which nonetheless suscribe to a logic, a gaze and a history.',
+ c_visibilidad:'This project seeks to bring visibility to those experiences. Those that are made invisible simply because they don’t seem to matter. Your story does matter.',
+ pie_img:'Images from the Espéculo(ar) gallery, generated automatically by Stable Diffusion v1.5 from the stories received, with no subsequent retouching.',
+ c_galaxia:'With those stories I built a galaxy of voices, a system that brings them together, makes them interact and lets each one keep its singularity within a larger whole. At the same time, each story is fed raw, with no added instructions, into a neural network trained on millions of image–text pairs collected from the internet. The words someone used to describe the examination, its temperatures and its comparisons, bring back from that archive the forms that culture has given them. If those forms were there, accumulated and available, why don’t they reach the instruments, the objects, the physical matter? Why are the objects practically the same?',
+ c_tension:'Espéculo(ar) sits within that tension, as an inquiry into what does not achieve to be said and into the systems that listen to, translate, classify or silence the experience. The unspeakable appears here as the effect of a structure that does not know how, does not want, or is unable to receive the words.',
+ expo_t:'About the exhibition',
+ expo1:'The exhibition is built by all of us together and in real time. Each story that arrives appears in the room as a stain of color, travels toward the galaxy and becomes part of it alongside voices from other parts of the world, which attract one another, cluster and drift apart. It then remains available for anyone who wishes to read it in the exact words of the person who wrote it.',
+ expo2:'The same story enters the neural network and comes back transformed into an image that no one chooses or retouches. The image is literal, almost obvious, and shows what society has built around those words. If it is so evident, why doesn’t it cross over into the social sphere?',
+ expo3:'Espéculo(ar) will be presented at Bardo Projektraum, Berlin, from December 14 to 18, 2026.',
+ activa_largo:'Real-time activation of the work: Monday, December 14, 2026, 6 pm, Berlin time.',
+ virtual:'You can also join the activation online. We will announce on this site when the live galaxy goes online.',
+ horas:[['Germany (Berlin)','18:00'],['France','18:00'],['Spain (mainland)','18:00'],['Canary Islands, United Kingdom','17:00'],['Chile (mainland)','14:00'],['Argentina, Uruguay','14:00'],['Brazil (São Paulo, Brasília)','14:00'],['Colombia, Peru, Ecuador','12:00'],['New York','12:00'],['Mexico City','11:00']],
+ bio1:'My relationship with these objects began in childhood. My mother is a midwife, and I grew up surrounded by gynecological instruments that, back then, appeared before me devoid of any threat. I used them as toys, as strange shapes and materials at hand, not yet knowing the history inscribed in them. However, when those same objects began to be applied to my own body, what had once been closeness and familiarity turned into strangeness, discomfort and questioning.',
+ bio2:'Why are gynecological cancer rates explained by patients not showing up, and not by what happens inside the consultation room? Why do so many women shy away from gynecological examinations?',
+ bio3:'From those questions I shifted the research toward the devices, procedures and instruments that mediate the relationship between women’s bodies and medical knowledge. With the following text I opened the survey to other voices:',
+ preguntas:['Why do gynecological exams hurt us so much, and no one questions it?','Why have the instruments used to intervene in the female body not changed since the 19th century?','Why are gynecological procedures designed for the person performing them and not for the person receiving them?','Why has knowledge about our bodies been produced, almost without exception, by those who do not inhabit them?','Why do our hormones count when it comes to discrediting us, but not when it comes to protecting us?','Why has the way of knowing our own bodies never been ours?'],
+ f_lugar:'Residency and exhibition', f_fin:'Funding',
+ f_fondart:'Project funded by the National Fund for Cultural Development and the Arts (Fondart)'
+}};
+T.de = Object.assign({}, T.en, {
+ sub:'Das Unsagbare gynäkologischer Objekte und Technologien des Geschlechts',
+ lugar:'Bardo Projektraum, Berlin - 14. bis 18. Dezember 2026',
+ activa:'Aktivierung der Arbeit: Montag, 14. Dezember, 18:00 Uhr (Berliner Zeit)',
+ local:'In deiner Zeitzone: ',
+ comparte:'Teile deine Erzählung', ir_activa:'Live-Aktivierung',
+ comparte_desde:'Teile deine Erzählung - ab 13. Dezember',
+ abre:'Ab dem 13. Dezember kannst du deine Erzählung teilen. Wir kündigen es auf dieser Seite an.',
+ kurz1:'Espéculo(ar) untersucht Erfahrungen mit der gynäkologischen Untersuchung und mit Technologien des Geschlechts: das Spekulum, die Spirale, der transvaginale Ultraschall, der Pap-Abstrich, hormonelle Behandlungen. Diese Objekte gelten als neutral und tragen doch eine medizinische, koloniale und patriarchale Geschichte in sich.',
+ kurz2:'Die Arbeit versammelt Erzählungen über diese Erfahrungen in einer Galaxie von Stimmen, die in Echtzeit entsteht. Jede Erzählung wird zudem ohne zusätzliche Anweisungen in ein neuronales Netz eingespeist, das mit Millionen von Bild-Text-Paaren trainiert wurde. Es gibt ein unbearbeitetes Bild zurück: die Formen, die die Kultur diesen Worten bereits zugeordnet hat.',
+ kurz_nota:'Der Katalogtext folgt auf Englisch.',
+ activa_largo:'Aktivierung der Arbeit in Echtzeit: Montag, 14. Dezember 2026, 18:00 Uhr, Berliner Zeit.',
+ virtual:'Eine Online-Teilnahme an der Aktivierung ist ebenfalls möglich. Wir geben auf dieser Seite Bescheid, sobald die Live-Galaxie online ist.',
+ horas:[['Deutschland (Berlin)','18:00'],['Frankreich','18:00'],['Spanien (Festland)','18:00'],['Kanaren, Vereinigtes Königreich','17:00'],['Chile (Festland)','14:00'],['Argentinien, Uruguay','14:00'],['Brasilien (São Paulo, Brasília)','14:00'],['Kolumbien, Peru, Ecuador','12:00'],['New York','12:00'],['Mexiko-Stadt','11:00']],
+ f_lugar:'Residenz und Ausstellung', f_fin:'Förderung',
+ f_fondart:'Gefördert durch den Fondo Nacional de Desarrollo Cultural y las Artes (Fondart)'
+});
+
+/* ---------- idioma ---------- */
+let lang = 'es';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function horaLocal(l){
+  try{
+    const loc = {es:'es-CL',en:'en-GB',de:'de-DE'}[l];
+    const f = new Intl.DateTimeFormat(loc,{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
+    return T[l].local + f.format(new Date(ACTIVACION));
+  }catch(e){ return ''; }
+}
+function aplicar(l){
+  lang = l; const t = T[l];
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+  const abierto = Date.now() >= APERTURA;
+  document.querySelectorAll('[data-href=form]').forEach(a => {
+    if (abierto){ a.href = FORM_URL; a.target = '_blank'; a.rel = 'noopener'; a.classList.remove('cerrado'); a.removeAttribute('aria-disabled'); }
+    else { a.removeAttribute('href'); a.classList.add('cerrado'); a.setAttribute('aria-disabled','true'); a.textContent = t.comparte_desde; }
+  });
+  document.querySelectorAll('.abre').forEach(p => p.hidden = abierto);
+  document.getElementById('kurz').hidden = l !== 'de';
+  document.getElementById('local').textContent = horaLocal(l);
+  document.getElementById('local2').textContent = horaLocal(l);
+  document.getElementById('horas').innerHTML = t.horas.map(([a,b]) => `<div>${esc(a)}</div><div>${esc(b)}</div>`).join('');
+  document.getElementById('preguntas').innerHTML = t.preguntas.map(q => `<li>${esc(q)}</li>`).join('');
+  document.querySelectorAll('.barra button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.querySelectorAll('#capa .ico span').forEach(s => { const ic = ICONOS.find(i => i[0] === s.dataset.k); if (ic) s.textContent = ic[{es:1,en:2,de:3}[l]]; });
+  try{ localStorage.setItem('esp-lang', l); }catch(e){}
+}
+document.querySelectorAll('.barra button').forEach(b => b.addEventListener('click', () => aplicar(b.dataset.lang)));
+let inicial = 'es';
+try{ inicial = localStorage.getItem('esp-lang') || ''; }catch(e){}
+if (!T[inicial]) { const n = (navigator.language||'es').slice(0,2); inicial = T[n] ? n : 'en'; }
+aplicar(inicial);
+
+/* ---------- galería ---------- */
+const riel = document.getElementById('riel');
+riel.innerHTML = IMGS.map(n => `<figure><img src="img/${n}.jpg" alt="" loading="lazy" width="900" height="900"></figure>`).join('');
+const paso = d => { const f = riel.querySelector('figure'); riel.scrollBy({left: d * (f.offsetWidth + 12), behavior:'smooth'}); };
+document.getElementById('ant').onclick = () => paso(-1);
+document.getElementById('sig').onclick = () => paso(1);
+riel.addEventListener('keydown', e => { if (e.key === 'ArrowRight') paso(1); if (e.key === 'ArrowLeft') paso(-1); });
+
+/* ---------- nebulosa (WebGL) ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = document.getElementById('neb');
+const gl = cv.getContext('webgl', {antialias:false, premultipliedAlpha:false});
+const MAXP = 52;
+const rnd = (a,b) => a + Math.random()*(b-a);
+const gauss = () => { let u=0,v=0; while(!u)u=Math.random(); while(!v)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+const elegirColor = () => { const tot = PESOS.reduce((a,b)=>a+b,0); let r = Math.random()*tot; for (let i=0;i<PALETA.length;i++){ r -= PESOS[i]; if (r<=0) return PALETA[i]; } return PALETA[0]; };
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16)/255);
+const P = [];
+for (let i=0;i<44;i++) P.push({hx:gauss()*.17, hy:gauss()*.15, r:rnd(.035,.085), s:1, c:hex(elegirColor()), f1:rnd(.05,.16), f2:rnd(.05,.16), ph:rnd(0,6.28), ox:0, oy:0, vx:0, vy:0});
+function lanzar(v, now){
+  const lado = Math.floor(Math.random()*4);
+  v.ax = [rnd(-.2,1.2),-0.15,rnd(-.2,1.2),1.15][lado]; v.ay = [-0.15,rnd(0,1),1.15,rnd(0,1)][lado];
+  v.bx = gauss()*.12; v.by = gauss()*.1; v.t0 = now; v.c = hex(elegirColor()); v.r = rnd(.04,.07);
+}
+const viajeros = [];
+for (let i=0;i<5;i++){ const v = {}; lanzar(v, -rnd(0,14)); viajeros.push(v); }
+let mouse = {x:-9, y:-9};
+addEventListener('pointermove', e => { mouse.x = e.clientX/innerWidth; mouse.y = 1 - e.clientY/innerHeight; }, {passive:true});
+addEventListener('pointerleave', () => { mouse.x = -9; });
+
+if (gl) {
+  const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const FS = `precision highp float;
+uniform vec2 uR;uniform float uT;uniform int uN;uniform vec4 uP[${MAXP}];uniform vec3 uC[${MAXP}];
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+17.1;a*=.5;}return s;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/uR;float as=uR.x/uR.y;vec2 p=vec2(uv.x*as,uv.y);
+ vec2 q=vec2(fbm(p*2.1+vec2(0.,uT*.025)),fbm(p*2.1+vec2(5.2,1.3)-uT*.02));
+ vec2 w=p+(q-.5)*.26;
+ float s=0.;vec3 c=vec3(0.);
+ for(int i=0;i<${MAXP};i++){if(i>=uN)break;vec2 d=w-uP[i].xy;float r=uP[i].z;float k=uP[i].w*exp(-dot(d,d)/(r*r));s+=k;c+=k*uC[i];}
+ c/=max(s,1e-4);
+ float f=fbm(w*11.+q*5.+uT*.012);
+ float l=.5+.5*sin(f*72.);
+ c=mix(vec3(dot(c,vec3(.333))),c,1.22);
+ c*=.9+.12*l;
+ float a=smoothstep(.1,.95,s);
+ vec3 bg=vec3(.018,.017,.024)+.045*vec3(.55,.22,.42)*fbm(p*1.4+uT*.008);
+ vec3 o=mix(bg,c,a);
+ o+=vec3(.9,.85,1.)*.02*smoothstep(.97,1.,h(floor(gl_FragCoord.xy*.5)+floor(uT*.5)))*(1.-a);
+ float v=smoothstep(1.3,.3,length(uv-vec2(.6,.5))*1.35);o*=mix(.5,1.,v);
+ gl_FragColor=vec4(o,1.);
+}`;
+  const sh = (t,src) => { const s = gl.createShader(t); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr,'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uR = gl.getUniformLocation(pr,'uR'), uT = gl.getUniformLocation(pr,'uT'), uN = gl.getUniformLocation(pr,'uN'), uP = gl.getUniformLocation(pr,'uP'), uC = gl.getUniformLocation(pr,'uC');
+  const AP = new Float32Array(MAXP*4), AC = new Float32Array(MAXP*3);
+  const escala = () => (innerWidth < 700 ? .55 : .62) * Math.min(devicePixelRatio || 1, 1.5);
+  const ajustar = () => { const k = escala(); cv.width = Math.round(innerWidth*k); cv.height = Math.round(innerHeight*k); gl.viewport(0,0,cv.width,cv.height); };
+  ajustar(); addEventListener('resize', ajustar);
+  const t0 = performance.now();
+  function cuadro(ahora){
+    const t = (ahora - t0)/1000, as = innerWidth/innerHeight;
+    const movil = innerWidth < 700;
+    const sc = scrollY / Math.max(1, document.body.scrollHeight - innerHeight);
+    const cx = (movil ? .5 : .66 + .06*Math.sin(sc*Math.PI)) * as, cy = movil ? .7 : .5 - .08*Math.sin(sc*Math.PI*2);
+    const esc_ = movil ? .9 : 1.25, rot = t*.012;
+    const mx = mouse.x*as, my = mouse.y;
+    let i = 0;
+    for (const p of P){
+      const cr = Math.cos(rot), sr = Math.sin(rot);
+      let x = cx + (p.hx*cr - p.hy*sr)*esc_*Math.max(1, as*.62) + .03*Math.sin(t*p.f1+p.ph);
+      let y = cy + (p.hx*sr + p.hy*cr)*esc_ + .03*Math.cos(t*p.f2+p.ph*1.3);
+      const dx = x + p.ox - mx, dy = y + p.oy - my, d = Math.hypot(dx,dy);
+      if (d < .2 && d > 1e-4){ const f = (.2-d)*.012/d; p.vx += dx*f; p.vy += dy*f; }
+      p.vx += -p.ox*.004; p.vy += -p.oy*.004; p.vx *= .93; p.vy *= .93; p.ox += p.vx; p.oy += p.vy;
+      AP.set([x+p.ox, y+p.oy, p.r, p.s], i*4); AC.set(p.c, i*3); i++;
+    }
+    for (const v of viajeros){
+      let k = (t - v.t0)/9;
+      if (k > 1.6) { lanzar(v, t); k = 0; }
+      const e = Math.min(1,k), ee = 1 - Math.pow(1-e,3);
+      const bx = cx + v.bx*esc_*Math.max(1,as*.62), by = cy + v.by*esc_;
+      const x = (v.ax*as)*(1-ee) + bx*ee, y = v.ay*(1-ee) + by*ee;
+      const s = Math.min(1, k*4) * (k > 1.2 ? Math.max(0, 1-(k-1.2)/.4) : 1);
+      AP.set([x, y, v.r*(.7+.5*ee), 1.3*s], i*4); AC.set(v.c, i*3); i++;
+    }
+    gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, t); gl.uniform1i(uN, i);
+    gl.uniform4fv(uP, AP); gl.uniform3fv(uC, AC);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!reduce) requestAnimationFrame(cuadro);
+  }
+  requestAnimationFrame(cuadro);
+}
+
+/* ---------- íconos que se encienden y apagan ---------- */
+const capa = document.getElementById('capa');
+const PNG = {};
+for (const ic of ICONOS){ const im = new Image(); im.src = `iconos/${ic[0]}.png`; PNG[ic[0]] = im; }
+const visibles = new Set();
+function zona(){
+  if (innerWidth < 700) return {x0:innerWidth*.04, x1:innerWidth*.96, y0:innerHeight*.08, y1:innerHeight*.27};
+  const col = document.querySelector('.portada').getBoundingClientRect().right;
+  return {x0:Math.min(innerWidth*.6, col + 24), x1:innerWidth - 16, y0:innerHeight*.1, y1:innerHeight - 16};
+}
+function libre(x, y, w, h){
+  for (const el of capa.children){ const r = el.getBoundingClientRect(); if (x < r.right+30 && x+w > r.left-30 && y < r.bottom+30 && y+h > r.top-30) return false; }
+  return true;
+}
+function encender(){
+  const movil = innerWidth < 700, max = movil ? 3 : 6;
+  if (capa.querySelectorAll('.ico').length >= max) return;
+  const op = ICONOS.filter(i => !visibles.has(i[0]) && PNG[i[0]].complete && PNG[i[0]].naturalWidth); if (!op.length) return;
+  const ic = op[Math.floor(Math.random()*op.length)];
+  const im = PNG[ic[0]];
+  const k = (movil ? .55 : .85) * rnd(.8,1.15);
+  const w = im.naturalWidth*k, h = im.naturalHeight*k + 22;
+  let x, y, ok = false;
+  const z = zona();
+  for (let n=0;n<14 && !ok;n++){ x = rnd(z.x0, z.x1 - w); y = rnd(z.y0, z.y1 - h); ok = x >= z.x0 && y >= z.y0 && libre(x,y,w,h); }
+  if (!ok) return;
+  const el = document.createElement('div');
+  const color = Math.random() < .4 ? '#c2c6cc' : elegirColor();
+  el.className = 'ico on';
+  el.style.cssText = `left:${x}px;top:${y}px;--c:${color}`;
+  const c = document.createElement('canvas');
+  c.width = im.naturalWidth; c.height = im.naturalHeight;
+  c.style.width = w + 'px'; c.style.height = (im.naturalHeight*k) + 'px';
+  const x2 = c.getContext('2d'); x2.drawImage(im, 0, 0); x2.globalCompositeOperation = 'source-in'; x2.fillStyle = color; x2.fillRect(0, 0, c.width, c.height);
+  const sp = document.createElement('span'); sp.dataset.k = ic[0];
+  el.append(c, sp);
+  el.querySelector('span').textContent = ic[{es:1,en:2,de:3}[lang]];
+  capa.appendChild(el); visibles.add(ic[0]);
+  setTimeout(() => { el.className = 'ico off'; setTimeout(() => { el.remove(); visibles.delete(ic[0]); }, 650); }, rnd(2600, 6000));
+}
+
+/* ---------- imágenes de la máquina que aparecen ---------- */
+let iImg = Math.floor(Math.random()*IMGS.length);
+function aparecer(){
+  if (capa.querySelectorAll('.flota').length >= (innerWidth < 700 ? 1 : 2)) return;
+  const el = document.createElement('div'); el.className = 'flota';
+  const w = innerWidth < 700 ? 120 : Math.min(Math.max(140, innerWidth*.15), 250);
+  let x, y, ok = false;
+  const z = zona();
+  for (let n=0;n<14 && !ok;n++){ x = rnd(z.x0, z.x1 - w); y = rnd(z.y0, z.y1 - w); ok = x >= z.x0 && y >= z.y0 && libre(x,y,w,w); }
+  if (!ok) return;
+  el.style.cssText = `left:${x}px;top:${y}px`;
+  el.innerHTML = `<img src="img/${IMGS[iImg]}.jpg" alt="">`;
+  iImg = (iImg + 1) % IMGS.length;
+  capa.appendChild(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('on'); el.style.transform = `translateY(${rnd(-24,24)}px)`; }));
+  setTimeout(() => { el.classList.remove('on'); setTimeout(() => el.remove(), 2700); }, 7500);
+}
+
+if (reduce){ for (let n=0;n<4;n++) encender(); }
+else {
+  setInterval(encender, 900); setTimeout(() => { encender(); encender(); encender(); }, 400);
+  setTimeout(() => { aparecer(); setInterval(aparecer, 6000); }, 2500);
+}
+}
+</script>
+</body>
+</html>
