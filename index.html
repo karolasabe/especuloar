@@ -16,7 +16,7 @@
    LAYOUT: título vertical fijo como lomo del catálogo, columna de texto a la izquierda, nebulosa visible a la derecha. */
 @font-face{font-family:"Archivo";src:url(fuentes/archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(fuentes/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url(fuentes/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{color-scheme:dark;--bg:#060608;--ink:#ecebe8;--dim:#a9a8a4;--panel:rgba(7,7,9,.74);--line:rgba(236,235,232,.16);--lomo:calc(94vh * 138 / 818 + 28px)}
+:root{color-scheme:dark;--acento:#F5DD2C;--bg:#060608;--ink:#ecebe8;--dim:#a9a8a4;--panel:rgba(7,7,9,.74);--line:rgba(236,235,232,.16);--lomo:calc(94vh * 138 / 818 + 28px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Archivo",system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
@@ -50,8 +50,9 @@ main{position:relative;z-index:4;padding-left:calc(var(--lomo) + 3vw);padding-ri
 .local{color:var(--dim)}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font:500 16px/1 "Archivo",sans-serif;font-stretch:100%;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:rgba(7,7,9,.5);backdrop-filter:blur(6px)}
-.btn.fuerte{background:var(--ink);color:#08080a}
 .btn:hover{background:#fff;color:#08080a}
+.btn.fuerte{background:var(--acento);border-color:var(--acento);color:#08080a}
+.btn.fuerte:hover{background:#fff27a;border-color:#fff27a}
 .btn.cerrado,.btn.cerrado:hover{background:rgba(7,7,9,.5);color:var(--ink);border-style:dashed;cursor:default;opacity:.75}
 .abre{margin:14px 0 0;max-width:52ch}
 .panel{background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:clamp(24px,3.4vw,52px);margin:0 0 14vh;max-width:720px;border:1px solid var(--line)}
