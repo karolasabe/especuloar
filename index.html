@@ -74,9 +74,7 @@ h2{font-size:clamp(30px,3.4vw,46px);line-height:1.06;font-weight:400;font-stretc
 .vivo{margin:4px 0 26px}
 .portada .vivo{margin:0}
 .vivo-bloque{margin:44px 0 0}
-.cuenta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 20px}
-.cuenta-txt{font:13px/1.3 "Plex Mono",ui-monospace,monospace;color:var(--dim)}
-.cuenta-num{font-size:clamp(32px,4.2vw,54px);line-height:1;font-weight:400;font-stretch:100%;font-variant-numeric:tabular-nums;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.cuenta-num{font-weight:500;font-variant-numeric:tabular-nums}
 .vivo .nota{margin:0 0 10px}
 .vivo-marco{position:relative;width:100%;aspect-ratio:16/9;min-height:300px;background:#000;border:1px solid var(--line)}
 .vivo-marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -115,18 +113,15 @@ footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
       <span data-t="lugar"></span>
       <span><b data-t="activa"></b></span>
       <span class="local" id="local"></span>
+      <span class="cuenta" id="cuenta" role="timer" hidden><span data-t="cuenta_t"></span> <b class="cuenta-num" id="cuenta-num"></b></span>
     </div>
     <div class="btns">
       <a class="btn fuerte" data-href="form" data-t="comparte"></a>
-      <a class="btn" href="#envivo" data-t="ir_activa"></a>
+      <a class="btn" href="#activacion" data-t="ir_activa"></a>
     </div>
     <p class="nota abre" data-t="abre"></p>
-    <div class="vivo-bloque" id="envivo">
-      <div class="cuenta" id="cuenta" role="timer" hidden>
-        <span class="cuenta-txt" data-t="cuenta_t"></span>
-        <span class="cuenta-num" id="cuenta-num"></span>
-      </div>
-      <div class="vivo" id="vivo" hidden>
+    <div class="vivo-bloque" id="envivo" hidden>
+      <div class="vivo" id="vivo">
         <p class="nota" data-t="tw_t"></p>
         <div class="vivo-marco" id="vivo-marco"></div>
         <p class="nota vivo-pie"><a id="vivo-enlace" target="_blank" rel="noopener" data-t="tw_abrir"></a></p>
@@ -203,7 +198,7 @@ footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
 {
 /* ---------- configuración ---------- */
 const FORM_URL = 'https://tally.so/r/ODdeeY';           // encuesta vigente (confirmada por Karola, 13-12-2026)
-const CANAL_TWITCH = 'karolasabe';                                   // canal de Twitch; enlace directo al video: especuloar.com/#envivo
+const CANAL_TWITCH = '';            // transmisión oculta por ahora; para mostrarla escribir 'karolasabe' (enlace directo: especuloar.com/#envivo)
 const ACTIVACION = Date.UTC(2026, 11, 14, 17, 0);         // 14-12-2026 18:00 Berlín (UTC+1)
 const APERTURA = Date.UTC(2026, 11, 12, 23, 0);           // 13-12-2026 00:00 Berlín: se activa el botón del formulario
 const PALETA = ['#FF2424','#A01F35','#C9A24A','#2EC4D8','#E8935A','#6BBF8A','#EDE6D8','#B814E8','#E8457A','#4F7CC0','#F5DD2C','#7C8A99','#8B7CF6'];
@@ -353,7 +348,8 @@ aplicar(inicial);
     marco.loading = 'lazy';
     document.getElementById('vivo-marco').append(marco);
     document.getElementById('vivo-enlace').href = 'https://www.twitch.tv/' + encodeURIComponent(canal);
-    document.getElementById('vivo').hidden = false;
+    document.getElementById('envivo').hidden = false;
+    document.querySelector('.portada a[data-t="ir_activa"]').setAttribute('href', '#envivo');
     if (location.hash === '#envivo') requestAnimationFrame(() => document.getElementById('envivo').scrollIntoView());
   }
 }
