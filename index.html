@@ -161,13 +161,13 @@ footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
     <p><b data-t="expo3"></b></p>
     <p data-t="activa_largo"></p>
     <p class="local" id="local2"></p>
-    <div class="horas" id="horas"></div>
-    <div class="vivo" id="vivo" hidden>
+    <div class="vivo" id="envivo" hidden>
       <p class="nota" data-t="tw_t"></p>
       <div class="vivo-marco" id="vivo-marco"></div>
       <p class="nota vivo-pie"><a id="vivo-enlace" target="_blank" rel="noopener" data-t="tw_abrir"></a></p>
       <p class="nota" data-t="tw_mudo"></p>
     </div>
+    <div class="horas" id="horas"></div>
     <p class="nota" data-t="virtual"></p>
     <div class="btns"><a class="btn fuerte" data-href="form" data-t="comparte"></a></div>
     <p class="nota abre" data-t="abre"></p>
@@ -192,7 +192,7 @@ footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
 {
 /* ---------- configuración ---------- */
 const FORM_URL = 'https://tally.so/r/ODdeeY';           // encuesta vigente (confirmada por Karola, 13-12-2026)
-const CANAL_TWITCH = 'karolasabe';                                   // nombre del canal de Twitch; para probar sin editar: especuloar.com/?canal=NOMBRE
+const CANAL_TWITCH = 'karolasabe';                                   // canal de Twitch; enlace directo al video: especuloar.com/#envivo
 const ACTIVACION = Date.UTC(2026, 11, 14, 17, 0);         // 14-12-2026 18:00 Berlín (UTC+1)
 const APERTURA = Date.UTC(2026, 11, 12, 23, 0);           // 13-12-2026 00:00 Berlín: se activa el botón del formulario
 const PALETA = ['#FF2424','#A01F35','#C9A24A','#2EC4D8','#E8935A','#6BBF8A','#EDE6D8','#B814E8','#E8457A','#4F7CC0','#F5DD2C','#7C8A99','#8B7CF6'];
@@ -342,7 +342,10 @@ aplicar(inicial);
     marco.loading = 'lazy';
     document.getElementById('vivo-marco').append(marco);
     document.getElementById('vivo-enlace').href = 'https://www.twitch.tv/' + encodeURIComponent(canal);
-    document.getElementById('vivo').hidden = false;
+    document.getElementById('envivo').hidden = false;
+    // el botón "Activación en vivo" de la portada lleva directo al video
+    document.querySelectorAll('a[href="#activacion"]').forEach(a => a.setAttribute('href', '#envivo'));
+    if (location.hash === '#envivo') requestAnimationFrame(() => document.getElementById('envivo').scrollIntoView());
   }
 }
 
