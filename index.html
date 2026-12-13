@@ -53,9 +53,8 @@ main{position:relative;z-index:4;padding-left:calc(var(--lomo) + 3vw);padding-ri
 .btn:hover{background:#fff;color:#08080a}
 .btn.fuerte{background:var(--acento);border-color:var(--acento);color:#08080a}
 .btn.fuerte:hover{background:#fff27a;border-color:#fff27a}
-.btns.portada-btns{align-items:center}
-.apagados{display:flex;flex-wrap:wrap;gap:8px}
-.btn.apagado,.btn.apagado:hover{min-height:32px;padding:0 12px;font:400 12px/1.2 "Archivo",sans-serif;font-stretch:100%;color:var(--dim);background:transparent;border:1px solid var(--line);opacity:.5;cursor:default;backdrop-filter:none}
+.btns.portada-btns{width:max-content;max-width:calc(100vw - var(--lomo) - 3vw - max(4vw,16px))}
+.btn.apagado,.btn.apagado:hover{background:rgba(7,7,9,.5);color:var(--ink);opacity:.4;cursor:default}
 .btn.cerrado,.btn.cerrado:hover{background:rgba(7,7,9,.5);color:var(--ink);border-style:dashed;cursor:default;opacity:.75}
 .abre{margin:14px 0 0;max-width:52ch}
 .panel{background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:clamp(24px,3.4vw,52px);margin:0 0 14vh;max-width:720px;border:1px solid var(--line)}
@@ -93,6 +92,7 @@ footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
 @media (max-width:700px){
   .lomo{display:none}
   main,footer{padding-left:16px;padding-right:16px}
+  .btns.portada-btns{max-width:none;width:auto}
   .titulo-h{display:block}
   .portada{min-height:calc(100svh - 76px)}
   .panel{margin-bottom:9vh}
@@ -126,10 +126,8 @@ footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
     <div class="btns portada-btns">
       <a class="btn fuerte" data-href="form" data-t="comparte"></a>
       <a class="btn" href="#activacion" data-t="ir_activa"></a>
-      <span class="apagados">
-        <button type="button" class="btn apagado" disabled data-t="b_galaxia"></button>
-        <button type="button" class="btn apagado" disabled data-t="b_imagenes"></button>
-      </span>
+      <a class="btn apagado" id="b-galaxia" aria-disabled="true" data-t="b_galaxia"></a>
+      <a class="btn apagado" id="b-imagenes" aria-disabled="true" data-t="b_imagenes"></a>
     </div>
     <p class="nota abre" data-t="abre"></p>
   </section>
@@ -214,7 +212,8 @@ const FORM_URL = 'https://tally.so/r/ODdeeY';           // encuesta vigente (con
 const CANAL_TWITCH = 'karolasabe';  // canal de Twitch; vacío ('') oculta la transmisión. Enlace directo: especuloar.com/#envivo
 const ACTIVACION = Date.UTC(2026, 11, 14, 17, 0);         // 14-12-2026 18:00 Berlín (UTC+1)
 const APERTURA = Date.UTC(2026, 11, 12, 23, 0);           // 13-12-2026 00:00 Berlín: se activa el botón del formulario
-const GALERIA_URL = 'https://karolasabe.github.io/especuloar-servidor/galeria.html';  // el enlace aparece desde ACTIVACION
+const GALERIA_URL = 'https://karolasabe.github.io/especuloar-servidor/galeria.html';
+const DISPLAY_URL = 'https://karolasabe.github.io/especuloar-servidor/display.html';  // la galaxia en vivo, desde ACTIVACION  // el enlace aparece desde ACTIVACION
 const PALETA = ['#FF2424','#A01F35','#C9A24A','#2EC4D8','#E8935A','#6BBF8A','#EDE6D8','#B814E8','#E8457A','#4F7CC0','#F5DD2C','#7C8A99','#8B7CF6'];
 const PESOS  = [3,1.4,1.2,3,2.2,1.4,.8,1.4,1.4,2,1.4,1,.8];
 const IMGS = ['01_camilla_cruz','02_figura','03_hielo','04_pastilla','05_consulta','06_carne','07_manos','08_mujeres'];
@@ -334,7 +333,7 @@ function aplicar(l){
     else { a.removeAttribute('href'); a.classList.add('cerrado'); a.setAttribute('aria-disabled','true'); a.textContent = t.comparte_desde; }
   });
   document.querySelectorAll('.abre').forEach(p => p.hidden = abierto);
-  document.getElementById('ir-galeria-enlace').href = GALERIA_URL + (l === 'es' ? '' : '?idioma=en');
+  enlacesEnVivo();
   document.getElementById('kurz').hidden = l !== 'de';
   document.getElementById('local').textContent = horaLocal(l);
   document.getElementById('local2').textContent = horaLocal(l);
@@ -393,14 +392,24 @@ aplicar(inicial);
   document.querySelectorAll('.barra button').forEach(b => b.addEventListener('click', pintar));
 }
 
-/* ---------- enlace a la galería completa ----------
-   Queda oculto hasta ACTIVACION (14-12-2026 18:00 Berlín). Con la página abierta,
-   aparece solo a esa hora, sin recargar. */
-{
-  const bloque = document.getElementById('ir-galeria');
-  const revisar = () => { if (Date.now() >= ACTIVACION) { bloque.hidden = false; return true; } return false; };
-  if (!revisar()) { const r = setInterval(() => { if (revisar()) clearInterval(r); }, 10000); }
+/* ---------- enlaces que se abren con la activación ----------
+   Hasta ACTIVACION (14-12-2026 18:00 Berlín) los botones "Galaxia de relatos" y
+   "Galería imágenes" de la portada quedan tenues y sin enlace, y el botón de la
+   galería completa bajo las imágenes queda oculto. Con la página abierta se activan
+   solos a esa hora, sin recargar. La galería sólo existe en español e inglés. */
+function enlacesEnVivo(){
+  const activo = Date.now() >= ACTIVACION;
+  const galeria = GALERIA_URL + (lang === 'es' ? '' : '?idioma=en');
+  document.getElementById('ir-galeria').hidden = !activo;
+  document.getElementById('ir-galeria-enlace').href = galeria;
+  [['b-galaxia', DISPLAY_URL + '?idioma=' + lang], ['b-imagenes', galeria]].forEach(([id, url]) => {
+    const a = document.getElementById(id);
+    if (activo){ a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.classList.remove('apagado'); a.removeAttribute('aria-disabled'); }
+    else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+  });
+  return activo;
 }
+if (!enlacesEnVivo()) { const r = setInterval(() => { if (enlacesEnVivo()) clearInterval(r); }, 10000); }
 
 /* ---------- galería ---------- */
 const riel = document.getElementById('riel');
