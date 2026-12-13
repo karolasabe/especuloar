@@ -53,6 +53,9 @@ main{position:relative;z-index:4;padding-left:calc(var(--lomo) + 3vw);padding-ri
 .btn:hover{background:#fff;color:#08080a}
 .btn.fuerte{background:var(--acento);border-color:var(--acento);color:#08080a}
 .btn.fuerte:hover{background:#fff27a;border-color:#fff27a}
+.btns.portada-btns{align-items:center}
+.apagados{display:flex;flex-wrap:wrap;gap:8px}
+.btn.apagado,.btn.apagado:hover{min-height:32px;padding:0 12px;font:400 12px/1.2 "Archivo",sans-serif;font-stretch:100%;color:var(--dim);background:transparent;border:1px solid var(--line);opacity:.5;cursor:default;backdrop-filter:none}
 .btn.cerrado,.btn.cerrado:hover{background:rgba(7,7,9,.5);color:var(--ink);border-style:dashed;cursor:default;opacity:.75}
 .abre{margin:14px 0 0;max-width:52ch}
 .panel{background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:clamp(24px,3.4vw,52px);margin:0 0 14vh;max-width:720px;border:1px solid var(--line)}
@@ -120,9 +123,13 @@ footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
       <span class="local" id="local"></span>
       <span class="cuenta" id="cuenta" role="timer" hidden><span data-t="cuenta_t"></span> <b class="cuenta-num" id="cuenta-num"></b></span>
     </div>
-    <div class="btns">
+    <div class="btns portada-btns">
       <a class="btn fuerte" data-href="form" data-t="comparte"></a>
       <a class="btn" href="#activacion" data-t="ir_activa"></a>
+      <span class="apagados">
+        <button type="button" class="btn apagado" disabled data-t="b_galaxia"></button>
+        <button type="button" class="btn apagado" disabled data-t="b_imagenes"></button>
+      </span>
     </div>
     <p class="nota abre" data-t="abre"></p>
   </section>
@@ -227,6 +234,7 @@ es:{
  activa:'Activación de la obra: lunes 14 de diciembre, 18:00 (hora de Berlín)',
  local:'En tu zona horaria: ',
  comparte:'Comparte tu relato', ir_activa:'Activación en vivo', ver_galeria:'Ver la galería completa',
+ b_galaxia:'Galaxia de relatos en tiempo real', b_imagenes:'Galería imágenes red neuronal tiempo real',
  comparte_desde:'Comparte tu relato - desde el 13 de diciembre',
  abre:'Podrás compartir tu relato a partir del 13 de diciembre. Lo anunciaremos en este sitio.',
  c_intro:'¿Qué es aquello que no se dice, que no encuentra espacio o que sencillamente no se escucha? En esta investigación me enfoco en experiencias vinculadas a la examinación ginecológica y a las tecnologías de género, allí donde el lenguaje clínico y los marcos institucionales no alcanzan a contener la complejidad de lo vivido.',
@@ -259,6 +267,7 @@ en:{
  activa:'Activation of the work: Monday, December 14, 6 pm (Berlin time)',
  local:'In your time zone: ',
  comparte:'Share your story', ir_activa:'Live activation', ver_galeria:'See the full gallery',
+ b_galaxia:'Real-time story galaxy', b_imagenes:'Real-time neural network image gallery',
  comparte_desde:'Share your story - from December 13',
  abre:'You can share your story from December 13. We will announce it on this site.',
  c_intro:'What is it that goes unsaid, that finds no space, or that simply goes unheard? In this research I focus on experiences linked to gynecological examination and to gender technologies, where clinical language and institutional frameworks fall short of holding the complexity of what is lived.',
@@ -291,6 +300,7 @@ T.de = Object.assign({}, T.en, {
  activa:'Aktivierung der Arbeit: Montag, 14. Dezember, 18:00 Uhr (Berliner Zeit)',
  local:'In deiner Zeitzone: ',
  comparte:'Teile deine Erzählung', ir_activa:'Live-Aktivierung', ver_galeria:'Zur vollständigen Galerie',
+ b_galaxia:'Galaxie der Erzählungen in Echtzeit', b_imagenes:'Bildergalerie des neuronalen Netzes in Echtzeit',
  comparte_desde:'Teile deine Erzählung - ab 13. Dezember',
  abre:'Ab dem 13. Dezember kannst du deine Erzählung teilen. Wir kündigen es auf dieser Seite an.',
  kurz1:'Espéculo(ar) untersucht Erfahrungen mit der gynäkologischen Untersuchung und mit Technologien des Geschlechts: das Spekulum, die Spirale, der transvaginale Ultraschall, der Pap-Abstrich, hormonelle Behandlungen. Diese Objekte gelten als neutral und tragen doch eine medizinische, koloniale und patriarchale Geschichte in sich.',
