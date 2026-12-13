@@ -68,6 +68,7 @@ h2{font-size:clamp(30px,3.4vw,46px);line-height:1.06;font-weight:400;font-stretc
 .pie{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:12px}
 .pie p{margin:0;font-size:13px;color:var(--dim);max-width:60ch;font-style:italic}
 .flechas{display:flex;gap:6px;flex:none}
+.ir-galeria{margin-top:22px}
 .flechas button{min-width:44px;min-height:44px;background:rgba(7,7,9,.6);border:1px solid var(--line);color:var(--ink);font-size:18px;cursor:pointer}
 .horas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;margin:20px 0 26px;font-size:15px}
 .horas div{padding:6px 0;border-bottom:1px solid var(--line)}
@@ -155,6 +156,7 @@ footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
         <button type="button" id="sig" aria-label="Siguiente">→</button>
       </div>
     </div>
+    <div class="btns ir-galeria" id="ir-galeria" hidden><a class="btn" id="ir-galeria-enlace" target="_blank" rel="noopener" data-t="ver_galeria"></a></div>
   </section>
 
   <section class="panel">
@@ -205,6 +207,7 @@ const FORM_URL = 'https://tally.so/r/ODdeeY';           // encuesta vigente (con
 const CANAL_TWITCH = 'karolasabe';  // canal de Twitch; vacío ('') oculta la transmisión. Enlace directo: especuloar.com/#envivo
 const ACTIVACION = Date.UTC(2026, 11, 14, 17, 0);         // 14-12-2026 18:00 Berlín (UTC+1)
 const APERTURA = Date.UTC(2026, 11, 12, 23, 0);           // 13-12-2026 00:00 Berlín: se activa el botón del formulario
+const GALERIA_URL = 'https://karolasabe.github.io/especuloar-servidor/galeria.html';  // el enlace aparece desde ACTIVACION
 const PALETA = ['#FF2424','#A01F35','#C9A24A','#2EC4D8','#E8935A','#6BBF8A','#EDE6D8','#B814E8','#E8457A','#4F7CC0','#F5DD2C','#7C8A99','#8B7CF6'];
 const PESOS  = [3,1.4,1.2,3,2.2,1.4,.8,1.4,1.4,2,1.4,1,.8];
 const IMGS = ['01_camilla_cruz','02_figura','03_hielo','04_pastilla','05_consulta','06_carne','07_manos','08_mujeres'];
@@ -223,7 +226,7 @@ es:{
  lugar:'Bardo Projektraum, Berlín - 14 al 18 de diciembre de 2026',
  activa:'Activación de la obra: lunes 14 de diciembre, 18:00 (hora de Berlín)',
  local:'En tu zona horaria: ',
- comparte:'Comparte tu relato', ir_activa:'Activación en vivo',
+ comparte:'Comparte tu relato', ir_activa:'Activación en vivo', ver_galeria:'Ver la galería completa',
  comparte_desde:'Comparte tu relato - desde el 13 de diciembre',
  abre:'Podrás compartir tu relato a partir del 13 de diciembre. Lo anunciaremos en este sitio.',
  c_intro:'¿Qué es aquello que no se dice, que no encuentra espacio o que sencillamente no se escucha? En esta investigación me enfoco en experiencias vinculadas a la examinación ginecológica y a las tecnologías de género, allí donde el lenguaje clínico y los marcos institucionales no alcanzan a contener la complejidad de lo vivido.',
@@ -255,7 +258,7 @@ en:{
  lugar:'Bardo Projektraum, Berlin - December 14–18, 2026',
  activa:'Activation of the work: Monday, December 14, 6 pm (Berlin time)',
  local:'In your time zone: ',
- comparte:'Share your story', ir_activa:'Live activation',
+ comparte:'Share your story', ir_activa:'Live activation', ver_galeria:'See the full gallery',
  comparte_desde:'Share your story - from December 13',
  abre:'You can share your story from December 13. We will announce it on this site.',
  c_intro:'What is it that goes unsaid, that finds no space, or that simply goes unheard? In this research I focus on experiences linked to gynecological examination and to gender technologies, where clinical language and institutional frameworks fall short of holding the complexity of what is lived.',
@@ -287,7 +290,7 @@ T.de = Object.assign({}, T.en, {
  lugar:'Bardo Projektraum, Berlin - 14. bis 18. Dezember 2026',
  activa:'Aktivierung der Arbeit: Montag, 14. Dezember, 18:00 Uhr (Berliner Zeit)',
  local:'In deiner Zeitzone: ',
- comparte:'Teile deine Erzählung', ir_activa:'Live-Aktivierung',
+ comparte:'Teile deine Erzählung', ir_activa:'Live-Aktivierung', ver_galeria:'Zur vollständigen Galerie',
  comparte_desde:'Teile deine Erzählung - ab 13. Dezember',
  abre:'Ab dem 13. Dezember kannst du deine Erzählung teilen. Wir kündigen es auf dieser Seite an.',
  kurz1:'Espéculo(ar) untersucht Erfahrungen mit der gynäkologischen Untersuchung und mit Technologien des Geschlechts: das Spekulum, die Spirale, der transvaginale Ultraschall, der Pap-Abstrich, hormonelle Behandlungen. Diese Objekte gelten als neutral und tragen doch eine medizinische, koloniale und patriarchale Geschichte in sich.',
@@ -321,6 +324,7 @@ function aplicar(l){
     else { a.removeAttribute('href'); a.classList.add('cerrado'); a.setAttribute('aria-disabled','true'); a.textContent = t.comparte_desde; }
   });
   document.querySelectorAll('.abre').forEach(p => p.hidden = abierto);
+  document.getElementById('ir-galeria-enlace').href = GALERIA_URL + (l === 'es' ? '' : '?idioma=en');
   document.getElementById('kurz').hidden = l !== 'de';
   document.getElementById('local').textContent = horaLocal(l);
   document.getElementById('local2').textContent = horaLocal(l);
@@ -377,6 +381,15 @@ aplicar(inicial);
   pintar();
   if (!caja.hidden) reloj = setInterval(pintar, 1000);
   document.querySelectorAll('.barra button').forEach(b => b.addEventListener('click', pintar));
+}
+
+/* ---------- enlace a la galería completa ----------
+   Queda oculto hasta ACTIVACION (14-12-2026 18:00 Berlín). Con la página abierta,
+   aparece solo a esa hora, sin recargar. */
+{
+  const bloque = document.getElementById('ir-galeria');
+  const revisar = () => { if (Date.now() >= ACTIVACION) { bloque.hidden = false; return true; } return false; };
+  if (!revisar()) { const r = setInterval(() => { if (revisar()) clearInterval(r); }, 10000); }
 }
 
 /* ---------- galería ---------- */
