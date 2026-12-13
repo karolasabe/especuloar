@@ -71,6 +71,11 @@ h2{font-size:clamp(30px,3.4vw,46px);line-height:1.06;font-weight:400;font-stretc
 .preguntas{list-style:none;padding:0;margin:18px 0 28px;display:grid;gap:12px}
 .preguntas li{font-size:clamp(19px,1.7vw,22px);line-height:1.3;font-stretch:100%;padding-left:18px;border-left:1px solid var(--line)}
 .nota{font-size:14px;color:var(--dim)}
+.vivo{margin:4px 0 26px}
+.vivo .nota{margin:0 0 10px}
+.vivo-marco{position:relative;width:100%;aspect-ratio:16/9;min-height:300px;background:#000;border:1px solid var(--line)}
+.vivo-marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vivo .vivo-pie{margin:12px 0 4px}
 footer{position:relative;z-index:4;padding:48px max(4vw,16px) 40px calc(var(--lomo) + 3vw);background:rgba(6,6,8,.9);border-top:1px solid var(--line);font-size:14px;color:var(--dim);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
 footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
 [hidden]{display:none!important}
@@ -157,6 +162,12 @@ footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
     <p data-t="activa_largo"></p>
     <p class="local" id="local2"></p>
     <div class="horas" id="horas"></div>
+    <div class="vivo" id="vivo" hidden>
+      <p class="nota" data-t="tw_t"></p>
+      <div class="vivo-marco" id="vivo-marco"></div>
+      <p class="nota vivo-pie"><a id="vivo-enlace" target="_blank" rel="noopener" data-t="tw_abrir"></a></p>
+      <p class="nota" data-t="tw_mudo"></p>
+    </div>
     <p class="nota" data-t="virtual"></p>
     <div class="btns"><a class="btn fuerte" data-href="form" data-t="comparte"></a></div>
     <p class="nota abre" data-t="abre"></p>
@@ -181,6 +192,7 @@ footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
 {
 /* ---------- configuración ---------- */
 const FORM_URL = 'https://tally.so/r/ODdeeY';           // encuesta vigente (confirmada por Karola, 13-12-2026)
+const CANAL_TWITCH = '';                                   // nombre del canal de Twitch; para probar sin editar: especuloar.com/?canal=NOMBRE
 const ACTIVACION = Date.UTC(2026, 11, 14, 17, 0);         // 14-12-2026 18:00 Berlín (UTC+1)
 const APERTURA = Date.UTC(2026, 11, 12, 23, 0);           // 13-12-2026 00:00 Berlín: se activa el botón del formulario
 const PALETA = ['#FF2424','#A01F35','#C9A24A','#2EC4D8','#E8935A','#6BBF8A','#EDE6D8','#B814E8','#E8457A','#4F7CC0','#F5DD2C','#7C8A99','#8B7CF6'];
@@ -218,6 +230,7 @@ es:{
  expo2:'El mismo relato entra a la red neuronal y vuelve convertido en una imagen que nadie elige ni retoca. La imagen es literal, casi obvia, y muestra lo que la sociedad ha construido en torno a esas palabras. Si es tan evidente, ¿por qué no traspasa a lo social?',
  expo3:'Espéculo(ar) se presentará en Bardo Projektraum, Berlín, del 14 al 18 de diciembre de 2026.',
  activa_largo:'Activación de la obra en tiempo real: lunes 14 de diciembre de 2026, 18:00, hora de Berlín.',
+ tw_t:'Transmisión en vivo desde Bardo Projektraum', tw_abrir:'Abrir la transmisión en Twitch', tw_mudo:'El video parte sin sonido: actívalo en el reproductor.',
  virtual:'También se podrá participar en la activación de forma virtual. Avisaremos en este sitio cuando la galaxia en vivo esté publicada.',
  horas:[['Alemania (Berlín)','18:00'],['Francia','18:00'],['España peninsular','18:00'],['Canarias, Reino Unido','17:00'],['Chile continental','14:00'],['Argentina, Uruguay','14:00'],['Brasil (São Paulo, Brasilia)','14:00'],['Colombia, Perú, Ecuador','12:00'],['Nueva York','12:00'],['Ciudad de México','11:00']],
  bio1:'Mi relación con estos objetos comenzó en la infancia. Mi madre es matrona, y crecí rodeada de instrumentos ginecológicos que, en ese entonces, aparecían ante mí desprovistos de amenaza. Los usaba como juguetes, como formas extrañas y materiales disponibles, sin conocer todavía la historia inscrita en ellos. Sin embargo, cuando esos mismos objetos comenzaron a aplicarse sobre mi propio cuerpo, lo que antes había sido cercanía y naturalización se transformó en extrañeza, incomodidad y pregunta.',
@@ -249,6 +262,7 @@ en:{
  expo2:'The same story enters the neural network and comes back transformed into an image that no one chooses or retouches. The image is literal, almost obvious, and shows what society has built around those words. If it is so evident, why doesn’t it cross over into the social sphere?',
  expo3:'Espéculo(ar) will be presented at Bardo Projektraum, Berlin, from December 14 to 18, 2026.',
  activa_largo:'Real-time activation of the work: Monday, December 14, 2026, 6 pm, Berlin time.',
+ tw_t:'Live stream from Bardo Projektraum', tw_abrir:'Open the stream on Twitch', tw_mudo:'The video starts muted: turn the sound on in the player.',
  virtual:'You can also join the activation online. We will announce on this site when the live galaxy goes online.',
  horas:[['Germany (Berlin)','18:00'],['France','18:00'],['Spain (mainland)','18:00'],['Canary Islands, United Kingdom','17:00'],['Chile (mainland)','14:00'],['Argentina, Uruguay','14:00'],['Brazil (São Paulo, Brasília)','14:00'],['Colombia, Peru, Ecuador','12:00'],['New York','12:00'],['Mexico City','11:00']],
  bio1:'My relationship with these objects began in childhood. My mother is a midwife, and I grew up surrounded by gynecological instruments that, back then, appeared before me devoid of any threat. I used them as toys, as strange shapes and materials at hand, not yet knowing the history inscribed in them. However, when those same objects began to be applied to my own body, what had once been closeness and familiarity turned into strangeness, discomfort and questioning.',
@@ -270,6 +284,7 @@ T.de = Object.assign({}, T.en, {
  kurz2:'Die Arbeit versammelt Erzählungen über diese Erfahrungen in einer Galaxie von Stimmen, die in Echtzeit entsteht. Jede Erzählung wird zudem ohne zusätzliche Anweisungen in ein neuronales Netz eingespeist, das mit Millionen von Bild-Text-Paaren trainiert wurde. Es gibt ein unbearbeitetes Bild zurück: die Formen, die die Kultur diesen Worten bereits zugeordnet hat.',
  kurz_nota:'Der Katalogtext folgt auf Englisch.',
  activa_largo:'Aktivierung der Arbeit in Echtzeit: Montag, 14. Dezember 2026, 18:00 Uhr, Berliner Zeit.',
+ tw_t:'Livestream aus dem Bardo Projektraum', tw_abrir:'Livestream auf Twitch öffnen', tw_mudo:'Das Video startet ohne Ton: Ton im Player einschalten.',
  virtual:'Eine Online-Teilnahme an der Aktivierung ist ebenfalls möglich. Wir geben auf dieser Seite Bescheid, sobald die Live-Galaxie online ist.',
  horas:[['Deutschland (Berlin)','18:00'],['Frankreich','18:00'],['Spanien (Festland)','18:00'],['Kanaren, Vereinigtes Königreich','17:00'],['Chile (Festland)','14:00'],['Argentinien, Uruguay','14:00'],['Brasilien (São Paulo, Brasília)','14:00'],['Kolumbien, Peru, Ecuador','12:00'],['New York','12:00'],['Mexiko-Stadt','11:00']],
  f_lugar:'Residenz und Ausstellung', f_fin:'Förderung',
@@ -310,6 +325,26 @@ let inicial = 'es';
 try{ inicial = localStorage.getItem('esp-lang') || ''; }catch(e){}
 if (!T[inicial]) { const n = (navigator.language||'es').slice(0,2); inicial = T[n] ? n : 'en'; }
 aplicar(inicial);
+
+/* ---------- transmisión en vivo (Twitch) ----------
+   Twitch exige declarar en 'parent' los dominios donde aparece el reproductor
+   y sólo lo muestra en páginas con https. Sin canal válido, el bloque queda oculto. */
+{
+  const canal = (new URLSearchParams(location.search).get('canal') || CANAL_TWITCH).trim().replace(/^@/, '');
+  if (/^[A-Za-z0-9_]{3,25}$/.test(canal)) {
+    const padres = [...new Set(['especuloar.com', 'www.especuloar.com', location.hostname].filter(Boolean))];
+    const marco = document.createElement('iframe');
+    marco.src = 'https://player.twitch.tv/?channel=' + encodeURIComponent(canal)
+      + padres.map(d => '&parent=' + encodeURIComponent(d)).join('') + '&muted=true&autoplay=true';
+    marco.title = 'Twitch: ' + canal;
+    marco.allowFullscreen = true;
+    marco.setAttribute('allow', 'autoplay; fullscreen');
+    marco.loading = 'lazy';
+    document.getElementById('vivo-marco').append(marco);
+    document.getElementById('vivo-enlace').href = 'https://www.twitch.tv/' + encodeURIComponent(canal);
+    document.getElementById('vivo').hidden = false;
+  }
+}
 
 /* ---------- galería ---------- */
 const riel = document.getElementById('riel');
