@@ -81,7 +81,6 @@ h2{font-size:clamp(30px,3.4vw,46px);line-height:1.06;font-weight:400;font-stretc
 .vivo{margin:4px 0 26px}
 .portada .vivo{margin:0}
 .vivo-bloque{margin:4px 0 22px}
-.portada .vivo-bloque{margin:36px 0 6px}
 .cuenta-num{font-weight:500;font-variant-numeric:tabular-nums}
 .vivo .nota{margin:0 0 10px}
 .vivo-marco{position:relative;width:100%;aspect-ratio:16/9;min-height:300px;background:#000;border:1px solid var(--line)}
@@ -408,15 +407,7 @@ function enlacesEnVivo(){
     if (activo){ a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.classList.remove('apagado'); a.removeAttribute('aria-disabled'); }
     else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
   });
-  if (activo) subirTransmision();
   return activo;
-}
-/* Desde ACTIVACION la transmisión de Twitch sube a la portada, bajo los botones. */
-function subirTransmision(){
-  const bloque = document.getElementById('envivo');
-  const botones = document.querySelector('.portada .portada-btns');
-  if (!bloque || !botones || bloque.parentNode === botones.parentNode) return;
-  botones.after(bloque);
 }
 if (!enlacesEnVivo()) { const r = setInterval(() => { if (enlacesEnVivo()) clearInterval(r); }, 10000); }
 
