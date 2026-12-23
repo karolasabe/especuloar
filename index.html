@@ -57,6 +57,9 @@ main{position:relative;z-index:4;padding-left:calc(var(--lomo) + 3vw);padding-ri
 .btn.apagado,.btn.apagado:hover{background:rgba(7,7,9,.5);color:var(--ink);opacity:.4;cursor:default}
 .btn.cerrado,.btn.cerrado:hover{background:rgba(7,7,9,.5);color:var(--ink);border-style:dashed;cursor:default;opacity:.75}
 .abre{margin:14px 0 0;max-width:52ch}
+/* crédito obligatorio del convenio Fondart: el bloque del Ministerio mide siempre 150 px o más de ancho */
+.credito{grid-column:1/-1;margin-top:16px}
+.credito img{display:block;width:min(100%,360px);height:auto}
 .panel{background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:clamp(24px,3.4vw,52px);margin:0 0 14vh;max-width:720px;border:1px solid var(--line)}
 .panel p{margin:0 0 1em;max-width:66ch}
 .panel p:last-child{margin-bottom:0}
@@ -203,6 +206,7 @@ footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
   <div><b>Espéculo(ar)</b>Carolina Egaña<br>especuloar.com</div>
   <div><b data-t="f_lugar"></b>Bardo Projektraum<br>Karne Kunst gUG<br>Jessnerstraße 33, 10247 Berlin</div>
   <div><b data-t="f_fin"></b><span data-t="f_fondart"></span><br>Ministerio de las Culturas, las Artes y el Patrimonio, Gobierno de Chile</div>
+  <div class="credito"><img src="img/logo-ministerio-fondart.png" width="599" height="268" alt="Ministerio de las Culturas, las Artes y el Patrimonio, Gobierno de Chile. Proyecto financiado por el Fondo Nacional de Desarrollo Cultural y las Artes (Fondart)"></div>
 </footer>
 
 <script>
@@ -258,7 +262,7 @@ es:{
  bio3:'A partir de esas preguntas desplacé la investigación hacia los dispositivos, procedimientos e instrumentos que median la relación entre los cuerpos de las mujeres y el conocimiento médico. Con el siguiente texto abrí la encuesta a la participación de otras voces:',
  preguntas:['¿Por qué nos duelen tanto los exámenes ginecológicos y nadie lo cuestiona?','¿Por qué los instrumentos con que se interviene el cuerpo femenino no han cambiado desde el siglo XIX?','¿Por qué los procedimientos ginecológicos están diseñados para quien los realiza y no para quien los recibe?','¿Por qué el conocimiento sobre nuestros cuerpos ha sido producido, casi sin excepción, por quienes no los habitan?','¿Por qué nuestras hormonas cuentan para desacreditarnos pero no para protegernos?','¿Por qué la forma de conocer nuestro cuerpo nunca ha sido nuestra?'],
  f_lugar:'Residencia y exposición', f_fin:'Financiamiento',
- f_fondart:'Proyecto financiado por el Fondo Nacional de Desarrollo Cultural y las Artes (Fondart)'
+ f_fondart:'Proyecto financiado por el Fondo Nacional de Desarrollo Cultural y las Artes (Fondart), Convocatoria 2026'
 },
 en:{
  sub:'The unspeakable in gynecological objects and gender technologies',
@@ -273,7 +277,7 @@ en:{
  c_objetos_t:'These questions have objects.',
  c_median:'The objects that mediate women’s bodies are rarely questioned. They are presented as neutral instruments, as passive transmitters of a reality that already exists. But their materiality is lived in different ways, and those stories hold a truth that often remains invisible.',
  c_lista:'A speculum. An in vitro fertilization procedure. A cold examination table. A pill taken every morning. A device that lives inside the body without our being able to see it. All of these objects carry a history, a politics and a way of seeing. They are more than tools: they are intermediaries between our bodies and the knowledge others produce about them, shaped by a medical, colonial and patriarchal history that has turned the female body into a field of inspection, diagnosis and control.',
- c_tecno:'This is what we call gender technologies: objects, devices and procedures that not only intervene in the female body but actively take part in the construction of what it means to have one. The speculum, the IUD, hysteroscopy, transvaginal ultrasound, cervical biopsy, hysterosalpingography, hysterectomy, hormonal treatments, the epidural, the Pap smear. Technologies assumed to be neutral and which nonetheless suscribe to a logic, a gaze and a history.',
+ c_tecno:'This is what we call gender technologies: objects, devices and procedures that not only intervene in the female body but actively take part in the construction of what it means to have one. The speculum, the IUD, hysteroscopy, transvaginal ultrasound, cervical biopsy, hysterosalpingography, hysterectomy, hormonal treatments, the epidural, the Pap smear. Technologies assumed to be neutral and which nonetheless carry a logic, a gaze and a history.',
  c_visibilidad:'This project seeks to bring visibility to those experiences. Those that are made invisible simply because they don’t seem to matter. Your story does matter.',
  pie_img:'Images from the Espéculo(ar) gallery, generated automatically by Stable Diffusion v1.5 from the stories received, with no subsequent retouching.',
  c_galaxia:'With those stories I built a galaxy of voices, a system that brings them together, makes them interact and lets each one keep its singularity within a larger whole. At the same time, each story is fed raw, with no added instructions, into a neural network trained on millions of image–text pairs collected from the internet. The words someone used to describe the examination, its temperatures and its comparisons, bring back from that archive the forms that culture has given them. If those forms were there, accumulated and available, why don’t they reach the instruments, the objects, the physical matter? Why are the objects practically the same?',
@@ -291,7 +295,7 @@ en:{
  bio3:'From those questions I shifted the research toward the devices, procedures and instruments that mediate the relationship between women’s bodies and medical knowledge. With the following text I opened the survey to other voices:',
  preguntas:['Why do gynecological exams hurt us so much, and no one questions it?','Why have the instruments used to intervene in the female body not changed since the 19th century?','Why are gynecological procedures designed for the person performing them and not for the person receiving them?','Why has knowledge about our bodies been produced, almost without exception, by those who do not inhabit them?','Why do our hormones count when it comes to discrediting us, but not when it comes to protecting us?','Why has the way of knowing our own bodies never been ours?'],
  f_lugar:'Residency and exhibition', f_fin:'Funding',
- f_fondart:'Project funded by the National Fund for Cultural Development and the Arts (Fondart)'
+ f_fondart:'Project funded by the National Fund for Cultural Development and the Arts (Fondart), 2026 Call'
 }};
 T.de = Object.assign({}, T.en, {
  sub:'Das Unsagbare gynäkologischer Objekte und Technologien des Geschlechts',
@@ -310,7 +314,7 @@ T.de = Object.assign({}, T.en, {
  virtual:'Eine Online-Teilnahme an der Aktivierung ist ebenfalls möglich. Wir geben auf dieser Seite Bescheid, sobald die Live-Galaxie online ist.',
  horas:[['Deutschland (Berlin)','18:00'],['Frankreich','18:00'],['Spanien (Festland)','18:00'],['Kanaren, Vereinigtes Königreich','17:00'],['Chile (Festland)','14:00'],['Argentinien, Uruguay','14:00'],['Brasilien (São Paulo, Brasília)','14:00'],['Kolumbien, Peru, Ecuador','12:00'],['New York','12:00'],['Mexiko-Stadt','11:00']],
  f_lugar:'Residenz und Ausstellung', f_fin:'Förderung',
- f_fondart:'Gefördert durch den Fondo Nacional de Desarrollo Cultural y las Artes (Fondart)'
+ f_fondart:'Gefördert durch den Fondo Nacional de Desarrollo Cultural y las Artes (Fondart), Ausschreibung 2026'
 });
 
 /* ---------- idioma ---------- */
